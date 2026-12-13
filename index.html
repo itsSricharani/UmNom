@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UmNom: a calm way to practice speaking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="curtains" aria-hidden="true"><div class="curtain l"></div><div class="curtain r"></div><div class="pelmet"></div><div class="calc" id="calc"><p>Calculating your score</p><div class="dots"><i></i><i></i><i></i></div></div></div>
+<div id="scene"><div id="scene-img"></div></div>
+<canvas id="monster"></canvas>
+<canvas id="sparkles"></canvas>
+<canvas id="trail"></canvas>
+<canvas id="wipe"></canvas>
+<nav id="nav"><button id="brand" class="brand">UmNom</button></nav>
+<video id="cam" playsinline muted></video>
+
+<div id="landing">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="hero-headline">Speak with Confidence.</h1>
+      <p class="hero-sub">Get a random topic, talk for a minute, and watch a fluffy pixel blob react.</p>
+      <button id="begin" class="cta">Start practicing</button>
+    </div>
+    <p class="scroll-hint">Scroll to see how it works</p>
+    <canvas id="edge"></canvas>
+  </section>
+  <div class="after">
+    <section class="story" id="story">
+      <div class="pin">
+        <div class="gp mood-panel">
+          <p class="eyebrow">Meet the blob</p>
+          <div class="roll"><div id="roll-track"></div></div>
+          <p id="mood-text"></p>
+        </div>
+      </div>
+    </section>
+    <section class="rest">
+      <div class="row">
+        <article class="gp left reveal" id="card-ear">
+          <h3>It listens for fillers</h3><p>Words like um, uh, you know and basically feed the blob. The more it eats, the bigger it gets, until it swallows the screen and you take a calm 10 second breather.</p>
+        </article>
+        <div class="viz reveal" id="ear-viz">
+          <div class="ear-lane" id="ear-lane"></div>
+          <svg class="ear" id="ear" viewBox="0 0 80 100" aria-hidden="true"><path class="ear-o" d="M40 6C18 6 8 24 8 44c0 14 8 20 14 26 6 6 4 22 18 22 12 0 16-10 14-18-2-8 18-12 18-34C72 20 60 6 40 6Z"/><path class="ear-i" d="M40 24c-12 0-16 12-14 22 2 8 10 8 12 16"/></svg>
+          <span class="heard">Fillers heard: <b id="heard">0</b></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="viz reveal" id="pv">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <line class="base" x1="110" y1="18" x2="110" y2="128"/><line class="floor" x1="50" y1="128" x2="170" y2="128"/>
+            <g id="upper"><line class="spine" x1="110" y1="128" x2="110" y2="64"/><line class="shoulders" x1="86" y1="66" x2="134" y2="66"/><g id="head"><circle class="headc" cx="110" cy="42" r="15"/></g></g>
+          </svg>
+          <span class="chip" id="pv-chip">Upright</span>
+        </div>
+        <article class="gp right reveal" id="card-posture">
+          <h3>It watches your posture</h3><p>Your webcam checks your shoulders against how you sat at the start. Slouch for a moment and the blob droops and turns blue. Your video never leaves your browser.</p>
+        </article>
+      </div>
+      <div class="row">
+        <article class="gp left reveal" id="card-fb">
+          <h3>It reads what you said</h3><p>When you finish, a speaking coach reads your transcript and tells you how well you stayed on topic, what worked, and one thing to try next.</p>
+        </article>
+        <div class="viz fb-viz reveal" id="fb-viz">
+          <div class="tl"><i></i><i></i><i style="width:70%"></i></div>
+          <div class="meter"><span></span></div>
+          <div class="chips"><b>On topic 9/10</b><b>Did well</b><b>Try next</b></div>
+        </div>
+      </div>
+      <div class="final">
+        <h2 class="after-title">Ready when you are.</h2>
+        <button id="begin2" class="cta dark">Start practicing</button>
+        <p class="fine">Works best in Chrome or Edge. Your video never leaves your browser !</p>
+      </div>
+    </section>
+  </div>
+  <footer class="foot">
+    <div class="foot-edge"></div>
+    <p class="play-hint" id="play-hint">Drag me around. Click me if you dare.</p>
+    <div class="foot-body">
+      <div class="foot-top">
+        <div class="foot-brand"><b>UmNom</b><p>Your partner in improving your speech.</p></div>
+        <nav class="foot-links" aria-label="Footer">
+          <button id="to-top" class="linklike">Back to top</button>
+          <a href="https://www.linkedin.com/in/itssricharani" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/YOUR-NAME/UmNom" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <p class="foot-fine">Project 1 of a 3 project build series. Made with the Web Speech API, MediaPipe Pose and NVIDIA Nemotron. Your video never leaves your browser.</p>
+    </div>
+  </footer>
+  <canvas id="demo-blob"></canvas>
+</div>
+
+<main>
+  <section id="screen-setup" class="panel" hidden>
+    <h2>How long do you want to talk?</h2>
+    <p class="small" style="margin:-6px 0 14px">Pick a quick option or dial a custom time, up to 3 minutes.</p>
+    <div class="durations" role="group" aria-label="Quick picks">
+      <button class="dur" data-sec="30">30 sec</button>
+      <button class="dur active" data-sec="60">1 min</button>
+      <button class="dur" data-sec="120">2 min</button>
+    </div>
+    <div class="wheel-wrap" aria-label="Custom talk length, up to 3 minutes">
+      <div class="wheel-band"></div>
+      <div class="wheel" id="w-min" tabindex="0" aria-label="Minutes"></div><span class="wheel-sep">min</span>
+      <div class="wheel" id="w-sec" tabindex="0" aria-label="Seconds"></div><span class="wheel-sep">sec</span>
+    </div>
+    <button id="start" class="cta">Start talking</button>
+    <p id="warn" class="warn" role="alert"></p>
+    <p class="small">Works best in Chrome or Edge. Your video never leaves your browser. Only the transcript is sent for feedback at the end.</p>
+  </section>
+
+  <section id="screen-prep" class="panel" hidden>
+    <p class="small">Your topic</p>
+    <h2 id="prep-topic"></h2>
+    <div id="prep-count" class="big">5</div>
+    <p>Sit up straight with both shoulders in view. This becomes your baseline posture.</p>
+  </section>
+
+  <section id="hud" class="hud" hidden>
+    <div class="hud-top">
+      <h2 id="hud-topic"></h2>
+      <div id="hud-timer" class="big">1:00</div>
+    </div>
+    <div class="hud-stats">
+      <span>Fillers: <b id="s-fill">0</b></span>
+      <span>Posture: <b id="s-posture">Upright</b></span>
+      <span>Swallowed: <b id="s-swal">0</b></span>
+    </div>
+    <p id="hud-text" class="transcript"></p>
+  </section>
+
+  <section id="screen-results" class="panel results" hidden>
+    <div class="tab score-tab">
+      <div class="ring-score">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle id="ring" class="bar" cx="60" cy="60" r="54"/></svg>
+        <div class="ring-num"><b id="score">0</b><span id="score-sub">overall score</span></div>
+      </div>
+      <div class="score-right">
+        <h2>Your talk</h2>
+        <p id="score-topic" class="small" style="margin:0"></p>
+        <p id="score-sum" class="sum"></p>
+        <div class="metrics" id="stats-grid"></div>
+      </div>
+    </div>
+    <div class="tab fb-tab good" id="fb-good-tab"><h3>What you did well</h3><p id="fb-good"></p></div>
+    <div class="tab fb-tab tip" id="fb-tip-tab"><h3>Try next time</h3><p id="fb-tip"></p></div>
+    <div class="actions"><button id="again" class="cta">Go again</button><button id="home" class="cta ghost">Back to home</button></div>
+  </section>
+</main>
+
+<div id="breathe" class="overlay" hidden>
+  <p>The blob swallowed the screen. Take a breath.</p>
+  <div class="ring"></div>
+  <p id="breathe-text">Breathe in</p>
+  <div id="breathe-sec" class="big">10</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
+<script src="js/topics.js"></script>
+<script src="js/monster.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/posture.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
