@@ -4,7 +4,7 @@
 
 UmNom gives you a random topic and a timer, then watches (and listens) while you talk. Every filler word feeds the blob. Slouch and it droops. Say too many ums and it swallows the whole screen, and you get a 10 second break to breathe before carrying on. At the end, an AI coach reads what you said and tells you how well you stayed on topic.
 
-
+Link to Website : [umnom.vercel.app]
 
 ## How it works
 
@@ -53,27 +53,7 @@ The camera and microphone only work on `localhost` or `https`, so opening `index
 
 ## Deploying
 
-I host it on Cloudflare Pages (free). Connect the repo, leave the build command empty, and set the output directory to `/`. Then add `NVIDIA_API_KEY` as a secret under Settings > Environment variables.
-
-The proxy in `functions/api/feedback.js` picks the provider from your key (`sk-or-` keys use OpenRouter, anything else uses NVIDIA). You can override this with the optional `API_URL` and `MODEL` variables if you want to swap providers.
-
-## Project structure
-
-```
-UmNom/
-├── index.html
-├── css/style.css
-├── js/
-│   ├── main.js       game flow, timer, scoring, results
-│   ├── scene.js      hero effects, scroll story, curtains, footer blob
-│   ├── monster.js    the blob renderer
-│   ├── speech.js     microphone and filler word detection
-│   ├── posture.js    webcam and slouch detection
-│   ├── topics.js     the topic list
-│   └── ai.js         calls the feedback endpoint
-├── functions/api/feedback.js   serverless proxy that holds the key
-└── images/hero.jpg
-```
+I host it on Vercel. Connect the repo, leave the build command empty, and set the output directory to `/`. Then add `NVIDIA_API_KEY` as a secret under Settings > Environment variables.
 
 ## Privacy
 
