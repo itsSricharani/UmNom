@@ -1,4 +1,4 @@
-// Vercel serverless function: holds the API key so it never reaches the browser.
+// Vercel serverless function
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
@@ -13,7 +13,6 @@ module.exports = async (req, res) => {
   const seconds = Number(body.seconds) || 60;
   if (transcript.split(/\s+/).length < 5) return res.status(400).json({ error: 'Not enough speech' });
 
-  // OpenRouter keys start with sk-or-, NVIDIA keys with nvapi-.
   const isOpenRouter = key.startsWith('sk-or-');
   const url = process.env.API_URL || (isOpenRouter
     ? 'https://openrouter.ai/api/v1/chat/completions'

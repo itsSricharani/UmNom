@@ -1,8 +1,8 @@
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const FILLER_STEP = 0.09;     // growth per filler word (about 11 fillers = swallowed)
-const SLOUCH_RATE = 0.015;    // growth per second while slouching
-const CALM_RATE = 0.004;      // blob slowly relaxes while you speak well
+const FILLER_STEP = 0.09; 
+const SLOUCH_RATE = 0.015;
+const CALM_RATE = 0.004;
 const BREATHE_SECONDS = 10;
 
 let duration = 60, state = 'idle', remaining = 0, growth = 0, camOk = false;
@@ -16,7 +16,6 @@ const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':
 
 ['begin', 'begin2'].forEach(id => $(id).addEventListener('click', () => Wipe.run(() => show('screen-setup'))));
 
-// ---- Time picker: quick picks + iPhone-style wheels (10 sec to 3 min) ----
 const MINS = [0, 1, 2, 3], SECS = Array.from({ length: 12 }, (_, i) => i * 5), ROW = 44;
 const wMin = $('w-min'), wSec = $('w-sec');
 const fillWheel = (el, vals, pad) => { el.innerHTML = vals.map(v => `<div class="wi">${String(v).padStart(pad, '0')}</div>`).join(''); };
@@ -33,8 +32,8 @@ function syncWheels() {
 }
 function applyWheels() {
   let m = MINS[Math.min(idxOf(wMin), MINS.length - 1)], s = SECS[Math.min(idxOf(wSec), SECS.length - 1)];
-  if (m >= 3) s = 0;                  // 3:00 is the maximum
-  if (m * 60 + s < 10) s = 10;        // 0:10 is the minimum
+  if (m >= 3) s = 0;  
+  if (m * 60 + s < 10) s = 10; 
   duration = m * 60 + s;
   const si = SECS.indexOf(s);
   if (idxOf(wSec) !== si) goTo(wSec, si, true);
@@ -140,7 +139,7 @@ async function finish() {
   if (state === 'done') return;
   state = 'done'; Speech.stop();
   document.body.classList.remove('in-session');
-  await Curtains.close();                       // curtains shut, "Calculating your score" shows
+  await Curtains.close(); 
   const { transcript, counts } = Speech.result();
   Posture.stop(); Monster.setSlouch(false); Monster.setTarget(0.1);
   stats.counts = counts;
@@ -178,7 +177,7 @@ async function finish() {
   const ring = $('ring'); $('score').textContent = '0';
   ring.style.transition = 'none'; ring.style.strokeDashoffset = CIRC; ring.getBoundingClientRect();
   show('screen-results'); $('screen-results').scrollTop = 0;
-  Curtains.open();                              // curtains part to reveal the card
+  Curtains.open(); 
   await sleep(500);
   ring.style.transition = ''; ring.style.strokeDashoffset = CIRC * (1 - overall / 100);
   countUp($('score'), overall, 1400);

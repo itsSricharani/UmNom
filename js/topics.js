@@ -28,5 +28,10 @@ const TOPICS = [
   "The best advice you ever received",
   "Persuade us to take a walk every day",
   "What will daily life look like in 2050",
-  "Why curiosity matters more than intelligence"
+  "Why curiosity matters more than intelligence",
+  "Explain social media to a caveman in 60 seconds",
+  "Describe your ideal sandwich like a five-star chef",
+  "Sell us a rock as the ultimate low-maintenance pet",
+  "Why cats make better roommates than dogs (or vice versa)"
+
 ];

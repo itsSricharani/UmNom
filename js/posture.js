@@ -1,4 +1,4 @@
-// Webcam slouch detection with MediaPipe Pose (runs fully in the browser).
+
 const Posture = (() => {
   let pose = null, stream = null, video = null, loopOn = false, lastSend = 0;
   let autoSamples = [], calibrating = false, samples = [], baseline = null, badSince = null;

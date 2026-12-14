@@ -1,5 +1,4 @@
-// Soft pixel blob factory: fine pixels, smooth shading, fluffy edges.
-// Monster = the big stage blob. Demo = the small replica used on the landing page.
+
 function makeBlob(canvas, o = {}) {
   const ctx = canvas.getContext('2d');
   const CELL = o.cell || 5, BASE = o.base || 0.19, CYF = o.cy || 0.7, FULL = o.full !== false;

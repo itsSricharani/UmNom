@@ -1,4 +1,4 @@
-// Golden fragments, pixel-block edge, nav colour, and the sparkly blob cursor.
+
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
@@ -10,7 +10,7 @@
   }
   const land = document.getElementById('landing');
 
-  // Golden fragments
+
   const sc = document.getElementById('sparkles'), sx = sc.getContext('2d');
   const tc = document.getElementById('trail'), tx = tc.getContext('2d');
   let SW, SH;
@@ -21,7 +21,6 @@
     w: rnd(0.2, 0.8), ph: rnd(0, 6.28), rot: rnd(0, 6.28), rs: rnd(-0.6, 0.6)
   }));
 
-  // Pixel-block edge
   const ec = document.getElementById('edge'), ex = ec.getContext('2d');
   const CELL = 32, ROWS = 7;
   const sizeE = () => { ec.width = Math.ceil(ec.clientWidth); ec.height = CELL * ROWS; };
@@ -43,11 +42,10 @@
     }
   }
 
-  // Nav colour: dark logo once the cream section reaches the top
+
   const brand = document.getElementById('brand'), hero = land.querySelector('.hero');
   land.addEventListener('scroll', () => brand.classList.toggle('on-cream', land.scrollTop > hero.offsetHeight - 44), { passive: true });
 
-  // Sparkly blob cursor
   const mouse = { x: 0, y: 0, bx: 0, by: 0, on: false, overBtn: false };
   addEventListener('pointermove', e => {
     if (!mouse.on) { mouse.bx = e.clientX; mouse.by = e.clientY; }
@@ -89,7 +87,6 @@
     }
   }
 
-  // Curtains: open at the start (once per visit), and close/open again around the score
   const cur = document.getElementById('curtains'), wait = ms => new Promise(r => setTimeout(r, ms));
   window.Curtains = {
     open() {
@@ -106,7 +103,6 @@
   if (seen || reduce) { cur.style.transition = 'none'; cur.querySelectorAll('.curtain,.pelmet').forEach(n => { n.style.transition = 'none'; }); cur.classList.add('open'); cur.style.pointerEvents = 'none'; }
   else { setTimeout(() => Curtains.open(), 600); cur.addEventListener('click', () => { if (!cur.classList.contains('open')) Curtains.open(); }); }
 
-  // Pixel-block wipe: blocks cover the screen, the screen changes underneath, blocks dissolve
   const wc = document.getElementById('wipe'), wx = wc.getContext('2d');
   window.Wipe = {
     run(mid) {

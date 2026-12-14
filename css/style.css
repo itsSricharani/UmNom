@@ -85,7 +85,7 @@ body.in-session #nav{opacity:0;pointer-events:none}
 #scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse 36% 42% at 50% 76%,rgba(255,226,170,.16) 0%,rgba(20,14,44,.5) 55%,rgba(20,14,44,.8) 100%)}
 body.in-session #scene::after{opacity:1}
 
-/* Sparkly blob cursor (front half of the landing only) */
+/* Sparkly blob cursor */
 #trail{position:fixed;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none}
 body.blobcursor,body.blobcursor *{cursor:none!important}
 body.blobcursor button,body.blobcursor button *{cursor:pointer!important}
@@ -226,3 +226,16 @@ body.blobcursor button,body.blobcursor button *{cursor:pointer!important}
 .foot{touch-action:none}
 .play-hint{position:absolute;left:0;right:0;top:12px;margin:0;text-align:center;font-size:13px;color:#a39dcc;transition:opacity .6s}
 .play-hint.gone{opacity:0}
+
+/* Phones: size panels to the visible screen so the buttons never fall below it */
+#screen-results,#screen-setup,#screen-prep{max-height:calc(100vh - 7vh - 20px);max-height:calc(100dvh - 7dvh - 20px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:700px){main{padding-top:3vh;padding-top:3dvh}#screen-results,#screen-setup,#screen-prep{max-height:calc(100vh - 3vh - 16px);max-height:calc(100dvh - 3dvh - 16px)}}
+@media (max-width:560px){
+  main{padding-top:60px}
+  #screen-results,#screen-setup,#screen-prep{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);padding:18px}
+  .tab{padding:16px}
+  .score-tab{flex-direction:column;align-items:stretch;gap:16px}
+  .ring-score{margin:0 auto}
+  .score-right{min-width:0;width:100%}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

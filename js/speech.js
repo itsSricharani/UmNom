@@ -1,14 +1,12 @@
-// Mic + filler word counting. Fillers are counted from live (interim) text so the blob reacts instantly.
 const Speech = (() => {
-  const LANG = 'en-IN'; // change to 'en-US', 'en-GB' etc. if recognition feels off
+  const LANG = 'en-IN'; 
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const SOUND = /^(um+|uh+|erm?|ah+|hmm+)$/;
-  const SINGLE = new Set(['basically', 'actually', 'literally']);
+  const SOUND = /^(u+[hm]+|h+m+|m+h*m*|e+[rh]+m*|a+h+)$/;
+  const SINGLE = new Set(['basically', 'actually', 'literally', 'kinda', 'sorta']);
   const LIKE_PREV = new Set(['i', 'you', 'we', 'they', 'who', 'people', 'would', "wouldn't", 'do', "don't", 'did', "didn't", 'will', 'might', 'could', 'should', "i'd", "you'd", "we'd", "they'd", 'to', 'looks', 'look', 'looked', 'feels', 'feel', 'felt', 'sounds', 'sound', 'seems', 'seem', 'something', 'anything', 'nothing', 'someone', 'just', 'much', 'exactly', 'quite']);
   const LIKE_NEXT = new Set(['to']);
   const KIND_PREV = new Set(['a', 'an', 'the', 'what', 'this', 'that', 'these', 'those', 'any', 'every', 'some', 'one', 'another', 'same', 'different', 'which', 'whatever']);
 
-  // Counts a word as a filler only when the surrounding words suggest it is a verbal tic.
   function findFillers(text) {
     const w = text.toLowerCase().replace(/[^a-z'\s]/g, ' ').split(/\s+/).filter(Boolean);
     const out = [];

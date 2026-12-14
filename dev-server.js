@@ -1,6 +1,4 @@
-// Local development server. Run with:  node dev-server.js
-// Serves the site and runs the same api/feedback.js that Vercel will run in production.
-// Reads your key from .env.local or .dev.vars (a line like NVIDIA_API_KEY=your-key).
+
 const http = require('http'), fs = require('fs'), path = require('path');
 
 for (const f of ['.env.local', '.dev.vars']) {
@@ -9,7 +7,7 @@ for (const f of ['.env.local', '.dev.vars']) {
       const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
       if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
     }
-  } catch (e) { /* file not there, that's fine */ }
+  } catch (e) { }
 }
 
 const handler = require('./api/feedback.js');

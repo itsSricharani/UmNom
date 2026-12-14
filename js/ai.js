@@ -1,4 +1,4 @@
-// The only file that talks to the AI. It calls our own proxy, never the provider directly.
+// file that talks to the AI. 
 const AI = {
   async getFeedback(payload) {
     const res = await fetch('/api/feedback', {
@@ -7,6 +7,6 @@ const AI = {
       body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error('Feedback request failed (' + res.status + ')');
-    return res.json(); // { relevance, summary, strength, tip }
+    return res.json(); 
   }
 };
